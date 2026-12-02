@@ -58,7 +58,9 @@
       background:linear-gradient(100deg,#ffd27d,#f3ae42);
       color:#1a1c20;text-decoration:none;font-size:14px;font-weight:800
     }
-    .note{margin:15px 0 0;color:#aeb9c6;font-size:10px;line-height:1.5}
+    .timer,.note{color:#aeb9c6;font-size:11px;line-height:1.5}
+    .timer{margin:12px 0 0}
+    .note{margin:14px 0 0;font-size:10px}
   </style>
 </head>
 
@@ -92,6 +94,11 @@
       JOIN TELEGRAM · టెలిగ్రామ్‌లో చేరండి
     </a>
 
+    <p class="timer">
+      Opening in <span id="countdown">5</span> seconds ·
+      <span id="countdownTe">5</span> సెకన్లలో తెరుచుకుంటుంది
+    </p>
+
     <p class="note">
       Educational purpose only; not investment advice or a buy/sell recommendation.
       Securities investments are subject to market risks.
@@ -99,5 +106,24 @@
       విద్యాపరమైన సమాచారం మాత్రమే; పెట్టుబడి సలహా కాదు.
     </p>
   </main>
+
+  <script>
+    const telegramLink = 'https://t.me/+XOR-v8Mrn4g4MzRl';
+    let secondsLeft = 5;
+
+    const countdown = document.getElementById('countdown');
+    const countdownTe = document.getElementById('countdownTe');
+
+    const redirectTimer = setInterval(() => {
+      secondsLeft--;
+      countdown.textContent = secondsLeft;
+      countdownTe.textContent = secondsLeft;
+
+      if (secondsLeft <= 0) {
+        clearInterval(redirectTimer);
+        window.location.href = telegramLink;
+      }
+    }, 1000);
+  </script>
 </body>
 </html>
